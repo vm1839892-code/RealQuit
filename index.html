@@ -1,0 +1,1538 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10b981">
+  <title>RealQUIT | Tu ayuda para dejar de fumar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #10b981;
+      --green-dark: #07845f;
+      --green-light: #d9fbea;
+      --dark: #111827;
+      --muted: #718096;
+      --light: #f7fafc;
+      --border: #e5e7eb;
+      --white: #ffffff;
+      --shadow: 0 12px 35px rgba(0,0,0,.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--dark);
+      background: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 90%);
+      margin: auto;
+    }
+
+    /* ENCABEZADO */
+
+    header {
+      height: 64px;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid #edf0f2;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--dark);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .brand-icon {
+      width: 41px;
+      height: 41px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: white;
+      border-radius: 12px;
+      font-size: 21px;
+    }
+
+    .brand span:last-child {
+      color: var(--green-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: #111827;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 6px;
+      padding: 12px 20px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* PORTADA */
+
+    .hero {
+      min-height: 575px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(110deg, #f1fff7, #ffffff 58%, #e4fff0);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 55px;
+      align-items: center;
+      padding-top: 65px;
+      padding-bottom: 65px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 15px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 4vw, 49px);
+      line-height: 1.22;
+      letter-spacing: -1.5px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+      max-width: 540px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--green);
+      color: var(--green-dark);
+    }
+
+    .btn-outline:hover {
+      color: white;
+    }
+
+    .hero-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-checks span::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+      margin-right: 7px;
+    }
+
+    .hero-image {
+      height: 445px;
+      background: white;
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* PRODUCTO */
+
+    .product-section {
+      padding: 95px 0;
+      background: white;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .product-photo {
+      height: 330px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #f0fff6;
+    }
+
+    .product-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-copy h2 {
+      font-size: 34px;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .product-copy p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .spec {
+      background: #effcf5;
+      border: 1px solid #e1f2e8;
+      border-radius: 15px;
+      padding: 18px;
+    }
+
+    .spec strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .spec small {
+      color: var(--muted);
+    }
+
+    /* PRECIOS */
+
+    .pricing-section {
+      padding: 85px 0;
+      background: #f8fafc;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+    }
+
+    .section-heading h2 {
+      font-size: 36px;
+      line-height: 1.25;
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 23px;
+      overflow: hidden;
+      box-shadow: 0 5px 18px rgba(0,0,0,.035);
+      display: flex;
+      flex-direction: column;
+      transition: .25s;
+    }
+
+    .price-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .price-card.popular {
+      border: 3px solid var(--green);
+      transform: translateY(-8px);
+    }
+
+    .price-image {
+      height: 200px;
+      position: relative;
+      background: #d9eee4;
+      overflow: hidden;
+    }
+
+    .price-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .price-image strong {
+      position: absolute;
+      bottom: 14px;
+      left: 17px;
+      color: white;
+      font-size: 18px;
+      text-shadow: 0 2px 5px #000;
+    }
+
+    .tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: white;
+      color: var(--green-dark);
+      padding: 6px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .price-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .price-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 36px;
+      font-weight: 800;
+    }
+
+    .old-price {
+      color: #8b929c;
+      text-decoration: line-through;
+      font-size: 14px;
+    }
+
+    .saving {
+      display: inline-block;
+      width: fit-content;
+      background: #d8fbea;
+      color: #07845f;
+      border-radius: 25px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 25px;
+      flex: 1;
+    }
+
+    .features li {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 10px 0;
+    }
+
+    .features li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+      margin-right: 9px;
+    }
+
+    .price-card .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    /* BENEFICIOS */
+
+    .benefits-section {
+      padding: 90px 0;
+      background: #f8fafc;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .benefit {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 25px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .benefit-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 23px;
+    }
+
+    .benefit h3 {
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .benefit p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* PREGUNTAS */
+
+    .faq-section {
+      padding: 90px 0;
+      background: white;
+    }
+
+    .faq-list {
+      max-width: 740px;
+      margin: auto;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: white;
+      border: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-weight: 700;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    .faq-question span {
+      font-size: 20px;
+      transition: .2s;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-item.active .faq-question span {
+      transform: rotate(180deg);
+    }
+
+    /* LLAMADO A LA ACCIÓN */
+
+    .cta-section {
+      padding: 65px 0 90px;
+    }
+
+    .cta-box {
+      background: linear-gradient(110deg, #07845f, #10b981);
+      border-radius: 25px;
+      padding: 65px 25px;
+      color: white;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .cta-box p {
+      max-width: 590px;
+      margin: 0 auto 28px;
+      color: #edfff6;
+    }
+
+    .cta-box .btn {
+      background: white;
+      color: var(--green-dark);
+    }
+
+    /* PIE DE PÁGINA */
+
+    footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-grid {
+      padding: 55px 0;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 45px;
+    }
+
+    .footer-grid h3 {
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* WHATSAPP FLOTANTE */
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 150;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: #25D366;
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 5px 20px rgba(37, 211, 102, .45);
+      transition: .2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      background: #1ebe5d;
+    }
+
+    /* FORMULARIO */
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(10,25,18,.68);
+      padding: 18px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 570px;
+      max-height: 95vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 22px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 17px;
+      border: 0;
+      background: transparent;
+      font-size: 29px;
+      cursor: pointer;
+      color: #64748b;
+    }
+
+    .modal-panel h2 {
+      font-size: 25px;
+      color: var(--green-dark);
+      margin: 0 35px 7px 0;
+    }
+
+    .modal-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .order-summary {
+      background: #effcf5;
+      border: 1px solid #d8f3e3;
+      padding: 14px;
+      border-radius: 12px;
+      margin: 18px 0;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #dce3e8;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      background: white;
+      color: var(--dark);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px #10b98120;
+    }
+
+    .field textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
+    .submit-order {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .submit-order:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .form-status {
+      font-size: 13px;
+      margin-top: 12px;
+      text-align: center;
+      color: var(--green-dark);
+    }
+
+    .form-note {
+      font-size: 11px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    @media(max-width: 900px) {
+      .hero-grid,
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .hero-image {
+        height: 350px;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin: auto;
+      }
+
+      .price-card.popular {
+        transform: none;
+      }
+
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width: 650px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: white;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .navbar > .btn {
+        display: none;
+      }
+
+      .hero-grid {
+        padding-top: 45px;
+        padding-bottom: 45px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .hero-image {
+        height: 280px;
+      }
+
+      .section-heading h2,
+      .product-copy h2 {
+        font-size: 29px;
+      }
+
+      .benefits-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .specs {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cta-box h2 {
+        font-size: 28px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .modal-panel {
+        padding: 24px 18px;
+      }
+
+      .whatsapp-float {
+        width: 56px;
+        height: 56px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="container navbar">
+      <a href="#inicio" class="brand">
+        <span class="brand-icon">◉</span>
+        <span>Real<span>QUIT</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#producto">Producto</a>
+        <a href="#precios">Precios</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <button class="btn" onclick="abrirFormulario(1,150)">Pedir ahora</button>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">🌿 Ayuda complementaria para dejar de fumar</span>
+
+          <h1>
+            Tu ayuda para <span>dejar de fumar</span> de verdad
+          </h1>
+
+          <p>
+            RealQUIT es una ayuda complementaria diseñada para acompañarte
+            en tu proceso de dejar de fumar. No es un medicamento, sino un
+            apoyo práctico en tu camino hacia una vida sin tabaco.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="btn" onclick="abrirFormulario(1,150)">
+              Hacer mi pedido →
+            </button>
+
+            <a href="#producto" class="btn btn-outline">
+              Conoce el producto
+            </a>
+          </div>
+
+          <div class="hero-checks">
+            <span>Producto original</span>
+            <span>Disponible en Bolivia</span>
+            <span>Envío coordinado y seguro</span>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="real.jpg" alt="Producto RealQUIT">
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTO -->
+    <section class="product-section" id="producto">
+      <div class="container product-grid">
+
+        <div class="product-photo">
+          <img src="real2.jpg" alt="RealQUIT">
+        </div>
+
+        <div class="product-copy">
+          <span class="eyebrow">¿Qué es RealQUIT?</span>
+
+          <h2>Una ayuda complementaria en tu camino sin tabaco</h2>
+
+          <p>
+            Es una ayuda complementaria diseñada para acompañarte en tu
+            proceso de dejar de fumar. No es un medicamento, sino un apoyo
+            práctico en tu camino hacia una vida sin tabaco.
+          </p>
+
+          <div class="specs">
+            <div class="spec">
+              <strong>▣ 2 piezas por caja</strong>
+              <small>Equivale a 1 par</small>
+            </div>
+
+            <div class="spec">
+              <strong>⚖ 0,8 g por par</strong>
+              <small>Peso neto</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section class="pricing-section" id="precios">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Ofertas RealQUIT</span>
+          <h2>Elige tu cantidad y ahorra más</h2>
+          <p>
+            Precios de oferta disponibles por tiempo limitado.
+            Cuantas más unidades pidas, más ahorras.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+
+          <article class="price-card">
+            <div class="price-image">
+              <img src="real3.jpg" alt="RealQUIT 1 unidad">
+              <span class="tag">Inicio</span>
+              <strong>▣ 1 Unidad</strong>
+            </div>
+
+            <div class="price-content">
+              <div class="price-line">
+                <span class="price">Bs 150</span>
+                <span class="old-price">Bs 200</span>
+              </div>
+
+              <span class="saving">♧ Ahorras Bs 50</span>
+
+              <ul class="features">
+                <li>Producto original RealQUIT</li>
+                <li>2 piezas por caja (1 par)</li>
+                <li>Envío coordinado y seguro</li>
+              </ul>
+
+              <button class="btn btn-outline" onclick="abrirFormulario(1,150)">
+                Pedir 1 Unidad
+              </button>
+            </div>
+          </article>
+
+          <article class="price-card popular">
+            <div class="price-image">
+              <img src="rael4.jpg" alt="RealQUIT 2 unidades">
+              <span class="tag">Más popular</span>
+              <strong>▣ 2 Unidades</strong>
+            </div>
+
+            <div class="price-content">
+              <div class="price-line">
+                <span class="price">Bs 220</span>
+                <span class="old-price">Bs 350</span>
+              </div>
+
+              <span class="saving">♧ Ahorras Bs 130</span>
+
+              <ul class="features">
+                <li>Producto original RealQUIT</li>
+                <li>2 piezas por caja (1 par)</li>
+                <li>Envío coordinado y seguro</li>
+              </ul>
+
+              <button class="btn" onclick="abrirFormulario(2,220)">
+                Pedir 2 Unidades
+              </button>
+            </div>
+          </article>
+
+          <article class="price-card">
+            <div class="price-image">
+              <img src="real5.jpg" alt="RealQUIT 3 unidades">
+              <span class="tag">Mayor ahorro</span>
+              <strong>▣ 3 Unidades</strong>
+            </div>
+
+            <div class="price-content">
+              <div class="price-line">
+                <span class="price">Bs 280</span>
+                <span class="old-price">Bs 500</span>
+              </div>
+
+              <span class="saving">♧ Ahorras Bs 220</span>
+
+              <ul class="features">
+                <li>Producto original RealQUIT</li>
+                <li>2 piezas por caja (1 par)</li>
+                <li>Envío coordinado y seguro</li>
+              </ul>
+
+              <button class="btn btn-outline" onclick="abrirFormulario(3,280)">
+                Pedir 3 Unidades
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="benefits-section" id="beneficios">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Beneficios</span>
+          <h2>¿Por qué elegir RealQUIT?</h2>
+          <p>
+            Un apoyo práctico, accesible y pensado para acompañarte
+            en cada etapa de tu decisión de dejar el tabaco.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+
+          <article class="benefit">
+            <div class="benefit-icon">✹</div>
+            <div>
+              <h3>Producto original</h3>
+              <p>Recibe el producto original RealQUIT, sin imitaciones ni versiones dudosas.</p>
+            </div>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon">♡</div>
+            <div>
+              <h3>Apoyo práctico</h3>
+              <p>Diseñado para acompañarte en tu decisión de reducir y dejar el consumo de tabaco.</p>
+            </div>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon">◆</div>
+            <div>
+              <h3>Precios accesibles</h3>
+              <p>Precios pensados para que puedas conocer el producto.</p>
+            </div>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon">♧</div>
+            <div>
+              <h3>Envío seguro</h3>
+              <p>Coordinamos contigo una entrega segura y confiable.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section class="faq-section" id="preguntas">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Resolvemos tus dudas</h2>
+        </div>
+
+        <div class="faq-list">
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ¿Como usarlo paso a paso?
+              <span>⌄</span>
+            </button>
+            <div class="faq-answer">
+              1. Prepara la zona. Lava tus manos y limpia la parte superior y frontal de tu oreja con un algodón y un poco de alcohol o agua y jabón.
+
+              2. Identifica los dos imanes. El kit incluye dos piezas magnéticas.
+
+              3. Ubica el punto de presión. Con ayuda de un espejo, localiza la parte superior del cartílago de la oreja.
+
+              4. Coloca los imanes. Sitúa las piezas según las indicaciones del fabricante.
+
+              5. Sigue las instrucciones de uso proporcionadas con el producto.
+
+              6. Limpieza y cuidado. Retira y limpia las piezas según las indicaciones del fabricante.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ¿Cómo hago mi pedido?
+              <span>⌄</span>
+            </button>
+            <div class="faq-answer">
+              Selecciona el paquete que deseas, completa el formulario
+              con tus datos y envía tu pedido. Nos comunicaremos contigo
+              para coordinar la entrega.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ¿Cuánto cuesta el producto?
+              <span>⌄</span>
+            </button>
+            <div class="faq-answer">
+              Una unidad cuesta Bs 150, dos unidades Bs 220 y tres
+              unidades Bs 280.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ¿Qué incluye cada caja?
+              <span>⌄</span>
+            </button>
+            <div class="faq-answer">
+              Cada caja incluye 2 piezas, equivalentes a 1 par.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ¿Cómo coordino la entrega?
+              <span>⌄</span>
+            </button>
+            <div class="faq-answer">
+              Al completar el formulario podrás indicar tu departamento,
+              ciudad y dirección. Después coordinaremos contigo los
+              detalles de la entrega.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LLAMADO FINAL -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Da el primer paso hoy</h2>
+          <p>
+            Solicita tu producto RealQUIT y empieza a construir una
+            vida sin tabaco. Te acompañamos en cada paso.
+          </p>
+
+          <button class="btn" onclick="abrirFormulario(1,150)">
+            Hacer mi pedido
+          </button>
+
+          <a href="#precios" class="btn btn-outline" style="margin-left:8px;color:rgb(30, 173, 42);border-color:rgb(245, 242, 242)">
+            Ver precios
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="container footer-grid">
+
+      <div>
+        <a href="#inicio" class="brand">
+          <span class="brand-icon">◉</span>
+          <span>Real<span>QUIT</span></span>
+        </a>
+        <p style="margin-top:18px">
+          Ayuda complementaria para acompañarte en tu proceso
+          de dejar de fumar. Disponible en Bolivia.
+        </p>
+      </div>
+
+      <div>
+        <h3>NAVEGACIÓN</h3>
+        <a href="#inicio">Inicio</a>
+        <a href="#precios">Precios</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </div>
+
+      <div>
+        <h3>PEDIDOS</h3>
+        <p>Realiza tu pedido desde la web y te contactaremos para coordinar la entrega.</p>
+        <button class="btn" onclick="abrirFormulario(1,150)">
+          Solicitar producto
+        </button>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        © <span id="year"></span> RealQUIT — Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a class="whatsapp-float"
+     id="whatsappFloat"
+     href="#"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Consultar por WhatsApp">
+
+    <svg viewBox="0 0 32 32" width="35" height="35"
+         fill="currentColor" aria-hidden="true">
+      <path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.5 1.2 1.2-4.4-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7l-1.2-2.8c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.7c.2.3 2.6 4 6.3 5.5.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+    </svg>
+  </a>
+
+  <!-- FORMULARIO DE PEDIDO -->
+  <div class="modal" id="orderModal">
+    <div class="modal-panel">
+
+      <button class="modal-close" type="button" onclick="cerrarFormulario()">×</button>
+
+      <h2>Completa tu pedido RealQUIT</h2>
+      <p class="modal-subtitle">
+        Déjanos tus datos para coordinar tu entrega.
+      </p>
+
+      <div class="order-summary" id="orderSummary">
+        RealQUIT — 1 unidad — Bs 150
+      </div>
+
+      <form id="orderForm">
+
+        <input type="hidden" name="producto" value="RealQUIT">
+        <input type="hidden" name="cantidad" id="cantidad" value="1">
+        <input type="hidden" name="precio" id="precio" value="150">
+
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre completo" required>
+          </div>
+
+          <div class="field">
+            <label for="telefono">Teléfono / WhatsApp *</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ej. 70000000" required>
+          </div>
+
+          <div class="field">
+            <label for="departamento">Departamento *</label>
+            <select id="departamento" name="departamento" required>
+              <option value="">Selecciona</option>
+              <option>La Paz</option>
+              <option>Santa Cruz</option>
+              <option>Cochabamba</option>
+              <option>Oruro</option>
+              <option>Potosí</option>
+              <option>Chuquisaca</option>
+              <option>Tarija</option>
+              <option>Beni</option>
+              <option>Pando</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="ciudad">Ciudad o localidad *</label>
+            <input type="text" id="ciudad" name="ciudad" placeholder="Tu ciudad" required>
+          </div>
+
+          <div class="field">
+            <label for="direccion">Dirección de entrega *</label>
+            <input type="text" id="direccion" name="direccion" placeholder="Zona, calle y número" required>
+          </div>
+
+          <div class="field full">
+            <label for="pago">Método de pago *</label>
+            <select id="pago" name="pago" required>
+              <option value="">Selecciona una opción</option>
+              <option value="Pago contra entrega">Pago contra entrega</option>
+              <option value="Transferencia o QR">Transferencia o QR</option>
+              <option value="Coordinar pago">Coordinar pago</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="observaciones">Observaciones (opcional)</label>
+            <textarea id="observaciones" name="observaciones" placeholder="Alguna referencia para la entrega..."></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" class="submit-order" id="submitOrder">
+          Enviar mi pedido
+        </button>
+
+        <p class="form-status" id="formStatus" role="status"></p>
+
+        <p class="form-note">
+          Tus datos se utilizarán para registrar y coordinar tu pedido.
+        </p>
+
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================
+       CONFIGURACIÓN
+    ===================================== */
+
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxMqj_ZmgbYVFxQIXDmqYi9Apadr-0j3UEOqN4Crr9SE9IfgkFO_AS2lSJAQJOZ_ljzQ/exec";
+
+    const WHATSAPP_NUMBER = "59174566810";
+
+    /* =====================================
+       BOTÓN FLOTANTE DE WHATSAPP
+    ===================================== */
+
+    const whatsappMessage =
+      "Hola, quiero más información sobre RealQUIT para hacer mi pedido.";
+
+    document.getElementById("whatsappFloat").href =
+      "https://wa.me/" + WHATSAPP_NUMBER +
+      "?text=" + encodeURIComponent(whatsappMessage);
+
+
+    /* =====================================
+       MENÚ DE NAVEGACIÓN
+    ===================================== */
+
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("show");
+    }
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("show");
+      });
+    });
+
+
+    /* =====================================
+       FORMULARIO Y PRECIOS
+    ===================================== */
+
+    const modal = document.getElementById("orderModal");
+
+    function abrirFormulario(cantidad, precio) {
+      document.getElementById("cantidad").value = cantidad;
+      document.getElementById("precio").value = precio;
+
+      document.getElementById("orderSummary").textContent =
+        `RealQUIT — ${cantidad} ${cantidad === 1 ? "unidad" : "unidades"} — Bs ${precio}`;
+
+      document.getElementById("formStatus").textContent = "";
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function cerrarFormulario() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    modal.addEventListener("click", function(e) {
+      if (e.target === modal) cerrarFormulario();
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") cerrarFormulario();
+    });
+
+
+    /* =====================================
+       ENVÍO DEL PEDIDO SOLAMENTE A GOOGLE SHEETS
+       NO ABRE WHATSAPP
+    ===================================== */
+
+    document.getElementById("orderForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const form = e.currentTarget;
+      const button = document.getElementById("submitOrder");
+      const status = document.getElementById("formStatus");
+
+      if (!form.reportValidity()) return;
+
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      button.disabled = true;
+      button.textContent = "Enviando pedido...";
+      status.textContent = "";
+
+      try {
+        const parametros = new URLSearchParams();
+
+        Object.entries(data).forEach(([key, value]) => {
+          parametros.append(key, value);
+        });
+
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: parametros
+        });
+
+        status.textContent =
+          "Solicitud enviada. Por favor, verifica el registro de tu pedido.";
+
+        form.reset();
+
+        document.getElementById("cantidad").value = "1";
+        document.getElementById("precio").value = "150";
+
+        document.getElementById("orderSummary").textContent =
+          "RealQUIT — 1 unidad — Bs 150";
+
+      } catch (error) {
+        console.error("Error al enviar el pedido:", error);
+
+        status.textContent =
+          "No se pudo enviar la solicitud. Intenta nuevamente.";
+
+      } finally {
+        button.disabled = false;
+        button.textContent = "Enviar mi pedido";
+      }
+    });
+
+
+    /* =====================================
+       PREGUNTAS FRECUENTES
+    ===================================== */
+
+    function toggleFaq(button) {
+      const item = button.closest(".faq-item");
+      item.classList.toggle("active");
+    }
+
+
+    /* =====================================
+       INICIO
+    ===================================== */
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
